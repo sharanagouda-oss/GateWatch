@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GateWatch Portal</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #E8E8E8;
+            color: #292929;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 20px 5%;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 24px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 18px #0000000b;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 7px 0 14px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            padding: 11px 18px;
+            border: 0;
+            border-radius: 7px;
+            background: #343434;
+            color: white;
+            cursor: pointer;
+            margin: 4px;
+        }
+
+        .approve { background: #21865b; }
+        .reject { background: #bd4545; }
+
+        .hidden { display: none !important; }
+
+        .item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        small { color: #777; }
+
+        .status {
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: inline-block;
+            background: #eee;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <strong>GateWatch</strong>
+    <span id="roleLabel">Apartment Vehicle Security</span>
+    <button id="logout" class="hidden" onclick="logout()">Logout</button>
+</header>
+
+<main>
+
+    <section id="loginPanel" class="card">
+        <h1>Welcome to GateWatch</h1>
+        <h2>Login</h2>
+
+        <input id="username" placeholder="Username">
+        <input id="password" type="password" placeholder="Password">
+
+        <button onclick="login()">Login</button>
+
+        <p>
+            New resident?
+            <button onclick="showRegister()">Register here</button>
+        </p>
+
+        <p id="message"></p>
+    </section>
+
+    <section id="registerPanel" class="card hidden">
+        <h2>Resident Registration</h2>
+
+        <input id="rname" placeholder="Full name">
+        <input id="flat" placeholder="Flat number">
+        <input id="phone" placeholder="Phone number">
+        <input id="ruser" placeholder="Choose username">
+        <input id="rpass" type="password"
+               placeholder="Password (minimum 12 characters)">
+
+        <button onclick="registerResident()">Submit Application</button>
+        <button onclick="showLogin()">Back to Login</button>
+
+        <p id="registerMessage"></p>
+    </section>
+
+    <section id="dashboard" class="hidden">
+
+        <div class="card">
+            <h1 id="welcome"></h1>
+            <p id="summary"></p>
+        </div>
+
+        <div id="adminPanel" class="hidden">
+
+            <div class="card">
+                <h2>Pending Resident Applications</h2>
+                <div id="pendingResidents"></div>
+            </div>
+
+            <div class="card">
+                <h2>Pending Vehicle Registrations</h2>
+                <div id="pendingVehicles"></div>
+            </div>
+
+        </div>
+
+        <div id="residentPanel" class="hidden">
+
+            <div class="card">
+                <h2>My Resident Verification</h2>
+                <div id="residentStatus"></div>
+            </div>
+
+            <div class="card">
+                <h2>Register My Vehicle</h2>
+
+                <input id="plate" placeholder="Registration number">
+                <input id="vtype" placeholder="Vehicle type">
+                <input id="manufacturer" placeholder="Manufacturer">
+                <input id="vmodel" placeholder="Model">
+                <input id="colour" placeholder="Colour">
+
+                <button onclick="registerVehicle()">Submit Vehicle</button>
+                <p id="vehicleMessage"></p>
+            </div>
+
+            <div class="card">
+                <h2>My Vehicles</h2>
+                <div id="myVehicles"></div>
+            </div>
+
+        </div>
+
+        <div id="securityPanel" class="hidden">
+            <div class="card">
+                <h2>Approved Vehicle Lookup</h2>
+                <input id="lookupPlate" placeholder="Enter number plate">
+                <button onclick="lookupVehicle()">Check Vehicle</button>
+                <div id="lookupResult"></div>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="js/portal.js"></script>
+
+</body>
+</html>

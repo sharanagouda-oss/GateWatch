@@ -1,0 +1,20 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Uploaded images
+uploads/
+**/uploads/
+
+# Database backups
+gatewatch_backup.sql
+*.dump

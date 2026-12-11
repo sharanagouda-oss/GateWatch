@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GateWatch | Apartment Security</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+<header class="topbar">
+    <a class="logo" href="#home">G</a>
+    <nav class="top-nav">
+        <a class="selected" href="#home">Monitoring</a>
+        <a href="#residents">Residents</a>
+        <a href="#vehicles">Vehicles</a>
+    </nav>
+    <div class="top-actions">
+        <div class="location-pill">⌖ <span>Apartment Entrance</span></div>
+        <button class="settings-button" onclick="loadAllData()">↻</button>
+    </div>
+</header>
+
+<main id="home">
+    <section class="hero-section">
+        <div class="hero-heading">
+            <span class="eyebrow">GATEWATCH SECURITY SYSTEM</span>
+            <h1>Vehicle Monitoring</h1>
+            <p>Intelligent apartment entrance surveillance</p>
+            <div class="live-pill"><span></span> System Online</div>
+        </div>
+
+        <div class="vehicle-stage">
+            <div class="vehicle-art">
+                <div class="vehicle-placeholder">
+                    <div class="car-symbol">🚙</div>
+                    <span>LIVE VEHICLE PREVIEW</span>
+                    <small>Waiting for camera capture</small>
+                </div>
+                <div class="detection-box" id="detectionBox">
+                    <span>VEHICLE DETECTED</span>
+                </div>
+            </div>
+            <div class="stage-footer">
+                <span>◉ ESP32-S3 CAMERA</span>
+                <span id="cameraStatus">CHECKING BACKEND...</span>
+            </div>
+        </div>
+
+        <aside class="assistant-card">
+            <div class="assistant-heading">
+                <div>
+                    <h3>AI Security Assistant</h3>
+                    <p>How can I help you?</p>
+                </div>
+                <span class="assistant-icon">✦</span>
+            </div>
+            <div class="assistant-options">
+                <button data-message="unknown"><span>◈</span><div><b>Unknown vehicles</b><small>View detections</small></div></button>
+                <button data-message="entries"><span>◷</span><div><b>Entry analysis</b><small>Today's activity</small></div></button>
+                <button data-message="residents"><span>▣</span><div><b>Residents</b><small>Resident directory</small></div></button>
+                <button data-message="vehicles"><span>⬡</span><div><b>Vehicles</b><small>Registered vehicles</small></div></button>
+            </div>
+            <div class="assistant-message" id="assistantMessage">Your apartment entrance is ready for monitoring.</div>
+            <div class="assistant-input">
+                <input id="assistantInput" placeholder="Ask GateWatch...">
+                <button id="assistantSend">➤</button>
+            </div>
+        </aside>
+    </section>
+
+    <section class="bottom-grid">
+        <article class="info-card">
+            <div class="card-heading"><div><h3>Apartment Overview</h3><p>Registered community</p></div><span class="card-icon">⌂</span></div>
+            <div class="mini-stats">
+                <div><small>Residents</small><b id="residentCount">0</b></div>
+                <div><small>Vehicles</small><b id="vehicleCount">0</b></div>
+            </div>
+            <a href="#residents" class="text-link">Manage residents ↗</a>
+        </article>
+
+        <article class="info-card">
+            <div class="card-heading"><div><h3>Recent Entries</h3><p>Vehicle arrival history</p></div><span class="card-icon">◷</span></div>
+            <div class="entry-summary">
+                <div><small>Today's entries</small><b class="large-number" id="entryCount">0</b></div>
+            </div>
+            <p class="recent-entry">Entry history will appear here.</p>
+        </article>
+
+        <article class="info-card">
+            <div class="card-heading"><div><h3>Security Status</h3><p>Vehicle verification</p></div><span class="card-icon">♧</span></div>
+            <div class="security-status">
+                <span class="status-check">✓</span>
+                <div><b id="unknownCount">0 alerts</b><small>Unidentified vehicles</small></div>
+            </div>
+            <a href="#alerts" class="text-link">View security alerts ↗</a>
+        </article>
+    </section>
+
+    <!-- RESIDENT REGISTRATION -->
+    <section class="management-section" id="residents">
+        <div class="section-heading">
+            <div><span class="eyebrow">APARTMENT DIRECTORY</span><h2>Resident Management</h2><p>Register residents and their flat details.</p></div>
+        </div>
+
+        <div class="management-grid">
+            <form class="form-card" id="residentForm">
+                <h3>Register New Resident</h3>
+                <label>Resident Name</label>
+                <input name="name" placeholder="Enter full name" required minlength="2">
+                <label>Flat Number</label>
+                <input name="flat_number" placeholder="Example: A-101" required>
+                <label>Phone Number</label>
+                <input name="phone_number" placeholder="Enter phone number" required>
+                <button class="primary-button" type="submit">+ Add Resident</button>
+                <p class="form-message" id="residentMessage"></p>
+            </form>
+
+            <div class="directory-card">
+                <div class="card-heading"><div><h3>Registered Residents</h3><p>Residents stored in PostgreSQL</p></div><button class="refresh-button" type="button" onclick="loadAllData()">↻</button></div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>ID</th><th>Name</th><th>Flat</th><th>Phone</th></tr></thead>
+                        <tbody id="residentTable"><tr><td colspan="4">Loading residents...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VEHICLE REGISTRATION -->
+    <section class="management-section" id="vehicles">
+        <div class="section-heading">
+            <div><span class="eyebrow">VEHICLE DIRECTORY</span><h2>Vehicle Registration</h2><p>Link each registered vehicle to an apartment resident.</p></div>
+        </div>
+
+        <div class="management-grid">
+            <form class="form-card" id="vehicleForm">
+                <h3>Register New Vehicle</h3>
+                <label>Vehicle Owner / Resident</label>
+                <select name="resident_id" id="residentSelect" required>
+                    <option value="">Select resident</option>
+                </select>
+                <label>Registration Number</label>
+                <input name="registration_number" placeholder="KA05AB1234" required>
+                <label>Vehicle Type</label>
+                <select name="vehicle_type" required>
+                    <option value="">Select type</option>
+                    <option>Car</option>
+                    <option>Bike</option>
+                    <option>Scooter</option>
+                    <option>Other</option>
+                </select>
+                <label>Manufacturer</label>
+                <input name="manufacturer" placeholder="Example: Hyundai">
+                <label>Model</label>
+                <input name="model" placeholder="Example: Creta">
+                <label>Colour</label>
+                <input name="colour" placeholder="Example: White">
+                <button class="primary-button" type="submit">+ Register Vehicle</button>
+                <p class="form-message" id="vehicleMessage"></p>
+            </form>
+
+            <div class="directory-card">
+                <div class="card-heading"><div><h3>Registered Vehicles</h3><p>Approved apartment vehicles</p></div><button class="refresh-button" type="button" onclick="loadAllData()">↻</button></div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Plate</th><th>Type</th><th>Resident ID</th><th>Vehicle</th></tr></thead>
+                        <tbody id="vehicleTable"><tr><td colspan="4">Loading vehicles...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="management-section" id="alerts">
+        <div class="section-heading">
+            <div><span class="eyebrow">SECURITY CENTRE</span><h2>Security Notifications</h2><p>Unidentified vehicle alerts will appear here.</p></div>
+        </div>
+        <div class="directory-card" id="alertList">No unidentified vehicle alerts recorded yet.</div>
+    </section>
+
+    <footer>GateWatch · Intelligent Apartment Vehicle Monitoring System</footer>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GateWatch | Security Dashboard</title>
+    <link rel="stylesheet" href="css/security.css">
+</head>
+<body>
+
+<header class="navbar">
+    <h2>GateWatch</h2>
+    <span>SECURITY MONITORING</span>
+    <button id="logoutBtn">Logout</button>
+</header>
+
+<main class="container">
+
+    <section class="welcome card">
+        <h1>Security Dashboard</h1>
+        <p>Monitor apartment vehicle entries and security alerts.</p>
+        <div class="stats">
+            <div><strong id="totalEntries">0</strong><span>Total Entries</span></div>
+            <div><strong id="knownCount">0</strong><span>Known Vehicles</span></div>
+            <div><strong id="unknownCount">0</strong><span>Unknown Vehicles</span></div>
+            <div><strong id="alertCount">0</strong><span>Pending Alerts</span></div>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-heading">
+            <h2>Unknown Vehicle Alerts</h2>
+            <button class="refresh" onclick="loadDashboard()">Refresh</button>
+        </div>
+        <div id="unknownList">Loading unknown vehicles...</div>
+    </section>
+
+    <section class="card">
+        <h2>Security Alerts</h2>
+        <div id="alertList">Loading alerts...</div>
+    </section>
+
+    <section class="card">
+        <div class="section-heading">
+            <h2>Vehicle Entry History</h2>
+            <button class="refresh" onclick="loadDashboard()">Refresh</button>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Plate Number</th>
+                        <th>Vehicle Type</th>
+                        <th>Status</th>
+                        <th>Entry Time</th>
+                    </tr>
+                </thead>
+                <tbody id="entryTable">
+                    <tr><td colspan="4">Loading entries...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <p id="message" class="message"></p>
+
+</main>
+
+<script src="js/security.js"></script>
+</body>
+</html>
